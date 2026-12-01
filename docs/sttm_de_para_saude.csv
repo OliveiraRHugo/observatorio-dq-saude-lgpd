@@ -1,0 +1,22 @@
+﻿tabela_origem;coluna_origem;tabela_destino;coluna_destino;regra_transformacao;regra_dq;classificacao_lgpd
+raw.recepcao;id_atendimento;gold.fct_atendimento_ouro;id_atendimento;TRIM + deduplicacao ROW_NUMBER() por criado_em DESC;unique + not_null (error);Interno
+raw.recepcao;id_paciente;gold.fct_atendimento_ouro;id_paciente;TRIM + chave para fallback de cadastro;not_null (error);Interno
+raw.recepcao;cpf_paciente;gold.fct_atendimento_ouro;cpf_mascarado;"REGEXP_REPLACE apenas digitos; mascarar na Gold (***.***.XXX-XX)";not_null (warn) + length=11 + sem sequencia repetida;Dado Pessoal (PII)
+raw.recepcao;cns_paciente;gold.fct_atendimento_ouro;cns_hash;TRIM + hash SHA-256 na camada Gold (minimizacao);length=15 quando preenchido (warn);Dado Pessoal (PII)
+raw.recepcao;nome_paciente;stg_recepcao;nome_paciente;TRIM + padronizacao Title Case (omitido na camada Gold);not_null (warn);Dado Pessoal (PII)
+raw.recepcao;data_nascimento;gold.fct_atendimento_ouro;faixa_etaria;Converter para faixa etaria na Gold para reduzir exposicao PII;data <= CURRENT_DATE e >= 1906-01-01 (acuracia);Dado Pessoal (PII)
+raw.recepcao;data_hora_chegada;gold.fct_atendimento_ouro;data_hora_chegada;Padronizar fuso America/Recife;not_null (error);Interno
+raw.recepcao;unidade_saude;gold.fct_atendimento_ouro;unidade_saude;TRIM + padronizacao de dominio;accepted_values: Recife, Olinda, Jaboatao;Publico
+raw.recepcao;criado_em;stg_recepcao;criado_em;Timestamp de ingestao usado em dbt freshness e ordenacao;SLA tempestividade <= 24h (warn 12h / error 24h);Interno
+raw.prontuario;id_prontuario;gold.fct_atendimento_ouro;id_prontuario;TRIM;unique + not_null (error);Interno
+raw.prontuario;id_atendimento;gold.fct_atendimento_ouro;id_atendimento;"JOIN com stg_recepcao; orfaos vao para quarentena reprocessavel";relationships -> stg_recepcao.id_atendimento;Interno
+raw.prontuario;cid_10;gold.fct_atendimento_ouro;cid_10_grupo;"Validar regex CID-10; agrupar por capitulo na Gold aberta a BI";regex ^[A-Z][0-9]{2}(\.[0-9A-Z]{1,2})?$ (validade);Dado Pessoal Sensivel (Saude)
+raw.prontuario;especialidade;gold.fct_atendimento_ouro;especialidade;TRIM + padronizacao de texto;not_null (warn);Dado Pessoal Sensivel (Saude)
+raw.prontuario;data_hora_consulta;gold.fct_atendimento_ouro;data_hora_consulta;"Padronizar fuso America/Recife; base para Tempo de Espera";not_null (error);Interno
+raw.prontuario;data_hora_alta;gold.fct_atendimento_ouro;data_hora_alta;"Padronizar fuso America/Recife; base para Tempo de Consulta";expression_is_true: data_hora_alta >= data_hora_consulta;Interno
+raw.prontuario;status_evolucao;gold.fct_atendimento_ouro;status_evolucao;UPPER(TRIM());accepted_values: CONCLUIDO, EM_ANDAMENTO, CANCELADO;Interno
+raw.faturamento_sus;id_guia;gold.fct_atendimento_ouro;id_guia;TRIM;unique + not_null (error);Interno
+raw.faturamento_sus;id_atendimento;gold.fct_atendimento_ouro;id_atendimento;JOIN com stg_recepcao;relationships -> stg_recepcao.id_atendimento;Interno
+raw.faturamento_sus;codigo_sigtap;gold.fct_atendimento_ouro;codigo_sigtap;LPAD 10 digitos numericos;length=10 (validade);Publico
+raw.faturamento_sus;valor_procedimento;gold.fct_atendimento_ouro;valor_procedimento;"DECIMAL(10,2); reconciliar SUM(raw) = SUM(gold + quarentena)";expect_column_values_to_be_between min_value=0.01 (error);Interno
+raw.faturamento_sus;data_envio_fatura;stg_faturamento;data_envio_fatura;Timestamp usado em dbt freshness (warn 24h / error 48h);not_null (error);Interno

@@ -1,0 +1,22 @@
+﻿tabela;coluna;classificacao_lgpd;artigo_lgpd;base_legal;data_owner;tratamento_camada_gold
+raw.recepcao;id_atendimento;Interno;N/A;Execucao operacional;Coordenacao de Recepcao;Manter chave tecnica
+raw.recepcao;id_paciente;Interno;N/A;Execucao operacional;Coordenacao de Recepcao;Manter ID pseudonimizado
+raw.recepcao;cpf_paciente;Dado Pessoal (PII);Art. 5o, I;Tutela da Saude (Art. 7o, VIII);Coordenacao de Recepcao;Mascarar (***.***.XXX-XX) na Gold
+raw.recepcao;cns_paciente;Dado Pessoal (PII);Art. 5o, I;Tutela da Saude (Art. 7o, VIII);Coordenacao de Recepcao;Aplicar hash SHA-256 na Gold
+raw.recepcao;nome_paciente;Dado Pessoal (PII);Art. 5o, I;Tutela da Saude (Art. 7o, VIII);Coordenacao de Recepcao;Suprimir na camada Gold de BI
+raw.recepcao;data_nascimento;Dado Pessoal (PII);Art. 5o, I;Tutela da Saude (Art. 7o, VIII);Coordenacao de Recepcao;Generalizar para faixa etaria na Gold
+raw.recepcao;data_hora_chegada;Interno;N/A;Execucao operacional;Coordenacao de Recepcao;Manter sem restricao
+raw.recepcao;unidade_saude;Publico;N/A;N/A;Coordenacao de Recepcao;Manter sem restricao
+raw.recepcao;criado_em;Interno;N/A;Auditoria e SLA;Coordenacao de Recepcao;Manter para observabilidade
+raw.prontuario;id_prontuario;Interno;N/A;Execucao operacional;Diretoria Clinica;Manter chave tecnica
+raw.prontuario;id_atendimento;Interno;N/A;Execucao operacional;Diretoria Clinica;Manter chave de integracao
+raw.prontuario;cid_10;Dado Pessoal Sensivel (Saude);Art. 5o, II e Art. 11;Tutela da Saude (Art. 11, II, f);Diretoria Clinica;Restringir acesso / agregar por grupo CID na Gold
+raw.prontuario;especialidade;Dado Pessoal Sensivel (Saude);Art. 5o, II e Art. 11;Tutela da Saude (Art. 11, II, f);Diretoria Clinica;Permitido apenas sem identificacao direta do paciente
+raw.prontuario;data_hora_consulta;Interno;N/A;Gestao assistencial;Diretoria Clinica;Manter para calculo de KPIs
+raw.prontuario;data_hora_alta;Interno;N/A;Gestao assistencial;Diretoria Clinica;Manter para calculo de KPIs
+raw.prontuario;status_evolucao;Interno;N/A;Gestao assistencial;Diretoria Clinica;Manter sem restricao
+raw.faturamento_sus;id_guia;Interno;N/A;Obrigacao legal/regulatoria;Gerencia de Faturamento;Manter chave tecnica
+raw.faturamento_sus;id_atendimento;Interno;N/A;Obrigacao legal/regulatoria;Gerencia de Faturamento;Manter chave de integracao
+raw.faturamento_sus;codigo_sigtap;Publico;N/A;Tabela publica SUS;Gerencia de Faturamento;Manter sem restricao
+raw.faturamento_sus;valor_procedimento;Interno;N/A;Obrigacao legal/regulatoria;Gerencia de Faturamento;Manter para reconciliacao financeira
+raw.faturamento_sus;data_envio_fatura;Interno;N/A;Auditoria e SLA;Gerencia de Faturamento;Manter para dbt freshness
