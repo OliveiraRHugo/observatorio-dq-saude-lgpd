@@ -1,0 +1,21 @@
+[project]
+name = "observatorio-dq-saude-lgpd"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Hugo Oliveira", email = "oliveira.r.hugo@outlook.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-core>=1.12.7",
+    "dbt-duckdb>=1.11.1",
+    "duckdb>=2.0.1",
+    "elementary-data>=0.26.2",
+]
+
+[project.scripts]
+observatorio-dq-saude-lgpd = "observatorio_dq_saude_lgpd:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
