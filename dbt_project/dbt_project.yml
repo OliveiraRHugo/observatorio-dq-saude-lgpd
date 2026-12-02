@@ -1,0 +1,26 @@
+name: 'observatorio_dq_saude'
+version: '1.0.0'
+config-version: 2
+
+profile: 'observatorio_dq_saude'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  observatorio_dq_saude:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +schema: gold
+  elementary:
+    +schema: elementary

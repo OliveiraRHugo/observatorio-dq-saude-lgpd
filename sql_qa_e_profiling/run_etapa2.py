@@ -11,8 +11,8 @@ def main() -> None:
     con = duckdb.connect(str(DB_PATH))
     print(f"[1/2] Carregando camada RAW em {DB_PATH} ...")
     con.execute(SEED_SQL.read_text(encoding="utf-8")).fetchall()
-
-    for tbl in ["raw.recepcao", "raw.prontuario", "raw.faturamento_sus"]:
+faturamento
+    for tbl in ["raw.recepcao", "raw.prontuario", "raw._sus"]:
         qtd = con.execute(f"SELECT COUNT(*) FROM {tbl}").fetchall()[0][0]
         print(f"      -> {tbl}: {qtd} linhas carregadas")
 

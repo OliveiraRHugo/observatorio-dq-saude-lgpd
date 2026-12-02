@@ -1,0 +1,8 @@
+observatorio_dq_saude:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/saude.duckdb'
+      schema: main
+      threads: 4

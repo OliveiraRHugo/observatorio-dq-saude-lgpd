@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: hospital_raw
+    description: "Camada bruta (raw) ingerida dos sistemas hospitalares no DuckDB."
+    schema: raw
+    tables:
+      - name: recepcao
+        description: "Registros brutos de check-in de pacientes na recepcao."
+      - name: prontuario
+        description: "Registros brutos de evolucao clinica e diagnostico CID-10 (dado sensivel LGPD)."
+      - name: faturamento_sus
+        description: "Guias brutas enviadas para faturamento SUS (SIGTAP)."
