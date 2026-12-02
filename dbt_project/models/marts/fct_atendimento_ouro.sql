@@ -1,18 +1,18 @@
 {{
   config(
     materialized = 'incremental',
-    unique_key = 'id_atendimento',
+    unique_key = 'sk_atendimento',
     incremental_strategy = 'merge',
     on_schema_change = 'fail'
   )
 }}
 
--- Camada Gold: tabela fato idempotente com minimizacao LGPD (CPF mascarado, CNS hash, faixa etaria, sem nome)
+-- Camada Gold: tabela fato idempotente com Surrogate Key, Contrato de Dados (enforced) e minimizacao LGPD
 WITH integrado AS (
     SELECT
+        {{ dbt_utils.generate_surrogate_key(['r.unidade_saude', 'r.id_atendimento']) }} AS sk_atendimento,
         r.id_atendimento,
         r.id_paciente,
-        -- Minimizacao LGPD: mascara de CPF e hash SHA-256 de CNS (nome_paciente suprimido)
         '***.***.' || SUBSTR(r.cpf_limpo, 7, 3) || '-' || SUBSTR(r.cpf_limpo, 10, 2) AS cpf_mascarado,
         SHA256(r.cns_paciente) AS cns_hash,
         CASE
@@ -23,7 +23,6 @@ WITH integrado AS (
         END AS faixa_etaria,
         r.unidade_saude,
         r.data_hora_chegada,
-        r.criado_em,
         p.id_prontuario,
         SUBSTR(p.cid_10, 1, 3) AS cid_10_grupo,
         p.especialidade,
@@ -51,25 +50,26 @@ WITH integrado AS (
         ON r.id_atendimento = f.id_atendimento
 )
 SELECT
-    id_atendimento,
-    id_paciente,
-    cpf_mascarado,
-    cns_hash,
-    faixa_etaria,
-    unidade_saude,
-    data_hora_chegada,
-    id_prontuario,
-    cid_10_grupo,
-    especialidade,
-    data_hora_consulta,
-    data_hora_alta,
-    status_evolucao,
-    id_guia,
-    codigo_sigtap,
-    valor_procedimento,
-    tempo_espera_min,
-    tempo_consulta_min,
-    CURRENT_TIMESTAMP AS processado_em
+    CAST(sk_atendimento AS VARCHAR) AS sk_atendimento,
+    CAST(id_atendimento AS VARCHAR) AS id_atendimento,
+    CAST(id_paciente AS VARCHAR) AS id_paciente,
+    CAST(cpf_mascarado AS VARCHAR) AS cpf_mascarado,
+    CAST(cns_hash AS VARCHAR) AS cns_hash,
+    CAST(faixa_etaria AS VARCHAR) AS faixa_etaria,
+    CAST(unidade_saude AS VARCHAR) AS unidade_saude,
+    CAST(data_hora_chegada AS TIMESTAMP) AS data_hora_chegada,
+    CAST(id_prontuario AS VARCHAR) AS id_prontuario,
+    CAST(cid_10_grupo AS VARCHAR) AS cid_10_grupo,
+    CAST(especialidade AS VARCHAR) AS especialidade,
+    CAST(data_hora_consulta AS TIMESTAMP) AS data_hora_consulta,
+    CAST(data_hora_alta AS TIMESTAMP) AS data_hora_alta,
+    CAST(status_evolucao AS VARCHAR) AS status_evolucao,
+    CAST(id_guia AS VARCHAR) AS id_guia,
+    CAST(codigo_sigtap AS VARCHAR) AS codigo_sigtap,
+    CAST(valor_procedimento AS DECIMAL(10,2)) AS valor_procedimento,
+    CAST(tempo_espera_min AS DOUBLE) AS tempo_espera_min,
+    CAST(tempo_consulta_min AS DOUBLE) AS tempo_consulta_min,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP) AS processado_em
 FROM integrado
 WHERE is_cpf_valido
   AND is_unidade_valida

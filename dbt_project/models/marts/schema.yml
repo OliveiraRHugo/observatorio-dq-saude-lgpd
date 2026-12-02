@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: fct_atendimento_ouro
+    description: "Tabela Fato Gold idempotente (MERGE) protegida por Contrato de Dados (enforced), Surrogate Key e minimizacao LGPD."
+    config:
+      contract:
+        enforced: true
+    meta:
+      data_owner: "Comite de Governanca de Dados"
+      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+      lgpd_status: "Minimizado e Mascarado para BI"
+    data_tests:
+      - elementary.schema_changes:
+          config:
+            severity: warn
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "tempo_consulta_min >= 0"
+    columns:
+      - name: sk_atendimento
+        description: "Surrogate Key deterministica (unidade_saude + id_atendimento) gerada com dbt_utils."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: id_atendimento
+        description: "Chave natural do atendimento aprovado."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: id_paciente
+        description: "Identificador tecnico pseudonimizado do paciente."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: cpf_mascarado
+        description: "CPF mascarado no formato ***.***.XXX-XX (teste automatizado garante conformidade LGPD)."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^\\*\\*\\*\\.\\*\\*\\*\\.[0-9]{3}-[0-9]{2}$"
+      - name: cns_hash
+        description: "Hash SHA-256 do Cartao Nacional de Saude para integracao sem expor PII."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: faixa_etaria
+        description: "Faixa etaria derivada da data de nascimento (minimizacao LGPD)."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['0-17', '18-39', '40-59', '60+']
+      - name: unidade_saude
+        description: "Unidade hospitalar validada dentro do dominio oficial."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Unidade Recife', 'Unidade Olinda', 'Unidade Jaboatão']
+      - name: data_hora_chegada
+        description: "Timestamp de chegada do paciente na recepcao."
+        data_type: timestamp
+        constraints:
+          - type: not_null
+      - name: id_prontuario
+        description: "Identificador do prontuario clinico."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: cid_10_grupo
+        description: "Capitulo/grupo de 3 caracteres do CID-10 (agregado para analise gerencial)."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: especialidade
+        description: "Especialidade medica do atendimento."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: data_hora_consulta
+        description: "Timestamp de inicio da consulta medica."
+        data_type: timestamp
+        constraints:
+          - type: not_null
+      - name: data_hora_alta
+        description: "Timestamp de alta clinica."
+        data_type: timestamp
+        constraints:
+          - type: not_null
+      - name: status_evolucao
+        description: "Status padronizado da evolucao clinica."
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: id_guia
+        description: "Identificador da guia SUS (nulo quando ainda nao faturado)."
+        data_type: varchar
+      - name: codigo_sigtap
+        description: "Codigo oficial SIGTAP de 10 digitos."
+        data_type: varchar
+      - name: valor_procedimento
+        description: "Valor validado da guia SUS (> 0 quando faturado)."
+        data_type: decimal(10,2)
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0.01
+                row_condition: "valor_procedimento is not null"
+      - name: tempo_espera_min
+        description: "KPI Assistencial: minutos entre chegada na recepcao e inicio da consulta."
+        data_type: double
+      - name: tempo_consulta_min
+        description: "KPI Assistencial: minutos entre inicio da consulta e alta clinica."
+        data_type: double
+      - name: processado_em
+        description: "Timestamp de processamento na camada Gold."
+        data_type: timestamp
+        constraints:
+          - type: not_null
+
+  - name: qrt_atendimento_quarentena
+    description: "Tabela de Quarentena contendo todos os atendimentos e prontuarios orfaos reprovados, com motivo, Data Owner e valor em risco."
+    columns:
+      - name: id_atendimento
+        description: "Identificador do atendimento isolado na quarentena."
+        data_tests:
+          - unique
+          - not_null
+      - name: motivo_quarentena
+        description: "Dimensao de DQ e motivo explicito do bloqueio."
+        data_tests:
+          - not_null
+      - name: data_owner_responsavel
+        description: "Area de negocio responsavel pela correcao na origem."
+        data_tests:
+          - not_null
+
+  - name: mart_dq_scorecard
+    description: "Scorecard consolidado de KQIs nas 6 dimensoes de Data Quality para consumo no Power BI."
+    columns:
+      - name: sk_regra_dq
+        description: "Surrogate Key unica por regra avaliada (dimensao + tabela + regra)."
+        data_tests:
+          - unique
+          - not_null
+      - name: dimensao
+        description: "Dimensao de Data Quality avaliada."
+        data_tests:
+          - not_null
+      - name: kqi_score_pct
+        description: "Percentual de conformidade da regra (0 a 100%). Meta SLA >= 95%."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 100

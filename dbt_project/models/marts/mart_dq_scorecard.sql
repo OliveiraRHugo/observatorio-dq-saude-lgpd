@@ -1,4 +1,4 @@
--- Camada Gold: tabela consolidada de KQIs das 6 Dimensoes para consumo no Power BI
+-- Camada Gold: tabela consolidada de KQIs com Surrogate Key por regra de qualidade
 WITH base AS (
     SELECT 'Completude' AS dimensao, 'raw.recepcao' AS tabela, 'CPF preenchido' AS regra,
            COUNT(*) AS registros_avaliados,
@@ -46,6 +46,7 @@ WITH base AS (
     FROM {{ ref('stg_recepcao') }}
 )
 SELECT
+    {{ dbt_utils.generate_surrogate_key(['dimensao', 'tabela', 'regra']) }} AS sk_regra_dq,
     dimensao,
     tabela,
     regra,

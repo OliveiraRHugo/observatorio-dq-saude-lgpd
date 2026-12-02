@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: stg_recepcao
+    description: "Camada Silver da recepcao: deduplicacao deterministica (idempotencia), limpeza de CPF e flags de qualidade."
+    meta:
+      data_owner: "Coordenacao de Recepcao Hospitalar"
+      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+      sla_tempestividade_horas: 24
+    data_tests:
+      - elementary.schema_changes:
+          config:
+            severity: warn
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+    columns:
+      - name: id_atendimento
+        description: "Chave unica do atendimento apos deduplicacao deterministica (ROW_NUMBER por criado_em DESC)."
+        data_tests:
+          - unique
+          - not_null
+      - name: id_paciente
+        description: "Identificador tecnico do paciente (usado para pseudonimizacao e fallback cadastral)."
+        data_tests:
+          - not_null
+      - name: cpf_limpo
+        description: "CPF higienizado (apenas digitos). Dado Pessoal (PII) — sera mascarado na camada Gold."
+        meta:
+          lgpd_classificacao: "Dado Pessoal (PII)"
+          base_legal: "Tutela da Saude (Art. 7o, VIII)"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_expectations.expect_column_value_lengths_to_equal:
+              arguments:
+                value: 11
+                row_condition: "cpf_limpo is not null"
+              config:
+                severity: warn
+      - name: cns_paciente
+        description: "Cartao Nacional de Saude (15 digitos). Dado Pessoal (PII) — recebera hash SHA-256 na Gold."
+        meta:
+          lgpd_classificacao: "Dado Pessoal (PII)"
+      - name: nome_paciente
+        description: "Nome civil do paciente. Dado Pessoal (PII) — suprimido na camada Gold por minimizacao LGPD."
+        meta:
+          lgpd_classificacao: "Dado Pessoal (PII)"
+      - name: data_nascimento
+        description: "Data de nascimento do paciente — convertida em faixa etaria na camada Gold."
+        meta:
+          lgpd_classificacao: "Dado Pessoal (PII)"
+      - name: unidade_saude
+        description: "Unidade hospitalar onde o atendimento foi realizado."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Unidade Recife', 'Unidade Olinda', 'Unidade Jaboatão']
+              config:
+                severity: warn
+      - name: is_cpf_valido
+        description: "Flag booleana indicando se o CPF passou nas regras de completude e validade."
+      - name: is_dentro_sla_24h
+        description: "Flag booleana indicando se o atraso de ingestao respeitou o SLA de 24 horas."
+
+  - name: stg_prontuario
+    description: "Camada Silver do prontuario clinico com validacao de CID-10 e consistencia temporal."
+    meta:
+      data_owner: "Diretoria Clinica"
+      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+      lgpd_classificacao: "Dado Pessoal Sensivel — Saude (Art. 5o, II)"
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "data_hora_alta >= data_hora_consulta"
+          config:
+            severity: warn
+    columns:
+      - name: id_prontuario
+        description: "Identificador unico do prontuario."
+        data_tests:
+          - unique
+          - not_null
+      - name: id_atendimento
+        description: "Chave de integracao com stg_recepcao (orfaos disparam alerta e seguem para quarentena)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_recepcao')
+                field: id_atendimento
+              config:
+                severity: warn
+      - name: cid_10
+        description: "Diagnostico clinico no padrao CID-10 (Dado Pessoal Sensivel — LGPD Art. 5o, II)."
+        meta:
+          lgpd_classificacao: "Dado Pessoal Sensivel (Saude)"
+          base_legal: "Tutela da Saude (Art. 11, II, f)"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[A-Z][0-9]{2}(\\.[0-9A-Z]{1,2})?$"
+              config:
+                severity: warn
+      - name: especialidade
+        description: "Especialidade medica do atendimento."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: stg_faturamento
+    description: "Camada Silver das guias SUS com validacao de valor financeiro e codigo SIGTAP."
+    meta:
+      data_owner: "Gerencia de Faturamento e Auditoria"
+      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+    columns:
+      - name: id_guia
+        description: "Identificador unico da guia SUS."
+        data_tests:
+          - unique
+          - not_null
+      - name: id_atendimento
+        description: "Chave estrangeira do atendimento faturado."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_recepcao')
+                field: id_atendimento
+              config:
+                severity: warn
+      - name: codigo_sigtap
+        description: "Codigo oficial do procedimento na tabela publica SIGTAP (10 digitos)."
+        data_tests:
+          - dbt_expectations.expect_column_value_lengths_to_equal:
+              arguments:
+                value: 10
+              config:
+                severity: warn
+      - name: valor_procedimento
+        description: "Valor faturado do procedimento em reais (R$). Valores <= 0 disparam alerta e quarentena."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0.01
+              config:
+                severity: warn

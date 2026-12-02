@@ -6,3 +6,12 @@ observatorio_dq_saude:
       path: '../data/saude.duckdb'
       schema: main
       threads: 4
+
+elementary:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
+      schema: elementary
+      threads: 4

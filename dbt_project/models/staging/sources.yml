@@ -6,8 +6,37 @@ sources:
     schema: raw
     tables:
       - name: recepcao
-        description: "Registros brutos de check-in de pacientes na recepcao."
+        description: "Registros brutos de check-in de pacientes na recepcao hospitalar."
+        config:
+          loaded_at_field: criado_em
+          freshness:
+            warn_after: {count: 12, period: hour}
+            error_after: {count: 24, period: hour}
+        columns:
+          - name: id_atendimento
+            description: "Identificador do atendimento (pode conter duplicidades na origem por falha de idempotencia)."
+          - name: cpf_paciente
+            description: "CPF do paciente — Dado Pessoal (PII) protegido pela LGPD (Art. 5o, I)."
+          - name: criado_em
+            description: "Timestamp de ingestao no lake usado para dbt source freshness e ordenacao."
+
       - name: prontuario
-        description: "Registros brutos de evolucao clinica e diagnostico CID-10 (dado sensivel LGPD)."
+        description: "Registros brutos de evolucao clinica e diagnostico CID-10 (Dado Pessoal Sensivel — LGPD Art. 5o, II)."
+        columns:
+          - name: id_prontuario
+            description: "Chave primaria do registro de prontuario."
+          - name: cid_10
+            description: "Codigo internacional de doencas — Dado Pessoal Sensivel (Saude)."
+
       - name: faturamento_sus
-        description: "Guias brutas enviadas para faturamento SUS (SIGTAP)."
+        description: "Guias brutas enviadas para faturamento SUS (tabela SIGTAP)."
+        config:
+          loaded_at_field: data_envio_fatura
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 48, period: hour}
+        columns:
+          - name: id_guia
+            description: "Identificador unico da guia de faturamento SUS."
+          - name: valor_procedimento
+            description: "Valor monetario do procedimento faturado (deve ser > 0)."
