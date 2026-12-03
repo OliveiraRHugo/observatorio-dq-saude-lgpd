@@ -1,0 +1,54 @@
+# Camada Semantica e Contrato de Contexto para Agentes de IA (Arquitetura Agent-First)
+# Objetivo: fornecer metadados estruturados e regras anti-alucinacao para que LLMs e agentes
+# analiticos consultem o observatorio com precisao, sem misturar camadas brutas ou quarentena.
+
+domain: "Saude_SUS_Qualidade_Clinica"
+owner: "Comite de Governanca de Dados"
+steward: "Hugo Oliveira"
+primary_certified_table: "gold.fct_atendimento_ouro"
+
+agent_routing_rules:
+  allowed_schemas_for_kpis:
+    - "gold"
+  forbidden_schemas_for_business_answers:
+    - "raw"          # Contem duplicatas, PII aberto e registros nao validados
+    - "silver"       # Contem registros reprovados antes da separacao da quarentena
+    - "elementary"   # Uso restrito a perguntas tecnicas de observabilidade de pipelines
+
+anti_hallucination_guardrails:
+  - rule: "Nunca somar valor_procedimento a partir de raw.faturamento_sus."
+    reason: "A tabela bruta contem guias com valores negativos (<= 0) e SIGTAP invalido. Use sempre gold.fct_atendimento_ouro para receita valida ou gold.qrt_atendimento_quarentena.valor_em_risco para glosas evitadas."
+  - rule: "Nunca calcular tempo_espera_min manualmente sobre raw.prontuario."
+    reason: "Existem registros com data_hora_alta anterior a data_hora_consulta e prontuarios orfaos. Use exclusivamente gold.fct_atendimento_ouro.tempo_espera_min."
+  - rule: "Nunca expor ou tentar reconstruir CPF completo ou nome de paciente."
+    reason: "Restricao LGPD (Art. 5o, I e II). Apenas cpf_mascarado, cns_hash e faixa_etaria estao disponiveis na camada certificada."
+
+certified_metrics:
+  - name: "tempo_medio_espera_min"
+    synonyms: ["tempo de espera", "espera na recepcao", "fila media"]
+    source_table: "gold.fct_atendimento_ouro"
+    sql_expression: "ROUND(AVG(tempo_espera_min), 1)"
+    unit: "minutos"
+    owner: "Coordenacao de Recepcao Hospitalar"
+
+  - name: "receita_faturada_valida_brl"
+    synonyms: ["faturamento SUS", "receita aprovada", "valor faturado"]
+    source_table: "gold.fct_atendimento_ouro"
+    sql_expression: "COALESCE(SUM(valor_procedimento), 0)"
+    unit: "BRL"
+    owner: "Gerencia de Faturamento e Auditoria"
+
+  - name: "valor_em_risco_quarentena_brl"
+    synonyms: ["glosa evitada", "valor bloqueado", "risco financeiro"]
+    source_table: "gold.qrt_atendimento_quarentena"
+    sql_expression: "COALESCE(SUM(valor_em_risco), 0)"
+    unit: "BRL"
+    owner: "Gerencia de Faturamento e Auditoria"
+
+  - name: "kqi_dq_score_geral_pct"
+    synonyms: ["score de qualidade", "DQ score", "indice de confiabilidade"]
+    source_table: "gold.mart_dq_scorecard"
+    sql_expression: "ROUND(100.0 * SUM(registros_validos) / SUM(registros_avaliados), 2)"
+    unit: "percentual"
+    sla_target: ">= 95.0%"
+    owner: "Comite de Governanca de Dados"
