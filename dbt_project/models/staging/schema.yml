@@ -3,10 +3,11 @@ version: 2
 models:
   - name: stg_recepcao
     description: "Camada Silver da recepcao: deduplicacao deterministica (idempotencia), limpeza de CPF e flags de qualidade."
-    meta:
-      data_owner: "Coordenacao de Recepcao Hospitalar"
-      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
-      sla_tempestividade_horas: 24
+    config:
+      meta:
+        data_owner: "Coordenacao de Recepcao Hospitalar"
+        data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+        sla_tempestividade_horas: 24
     data_tests:
       - elementary.schema_changes:
           config:
@@ -26,9 +27,10 @@ models:
           - not_null
       - name: cpf_limpo
         description: "CPF higienizado (apenas digitos). Dado Pessoal (PII) — sera mascarado na camada Gold."
-        meta:
-          lgpd_classificacao: "Dado Pessoal (PII)"
-          base_legal: "Tutela da Saude (Art. 7o, VIII)"
+        config:
+          meta:
+            lgpd_classificacao: "Dado Pessoal (PII)"
+            base_legal: "Tutela da Saude (Art. 7o, VIII)"
         data_tests:
           - not_null:
               config:
@@ -41,16 +43,19 @@ models:
                 severity: warn
       - name: cns_paciente
         description: "Cartao Nacional de Saude (15 digitos). Dado Pessoal (PII) — recebera hash SHA-256 na Gold."
-        meta:
-          lgpd_classificacao: "Dado Pessoal (PII)"
+        config:
+          meta:
+            lgpd_classificacao: "Dado Pessoal (PII)"
       - name: nome_paciente
         description: "Nome civil do paciente. Dado Pessoal (PII) — suprimido na camada Gold por minimizacao LGPD."
-        meta:
-          lgpd_classificacao: "Dado Pessoal (PII)"
+        config:
+          meta:
+            lgpd_classificacao: "Dado Pessoal (PII)"
       - name: data_nascimento
         description: "Data de nascimento do paciente — convertida em faixa etaria na camada Gold."
-        meta:
-          lgpd_classificacao: "Dado Pessoal (PII)"
+        config:
+          meta:
+            lgpd_classificacao: "Dado Pessoal (PII)"
       - name: unidade_saude
         description: "Unidade hospitalar onde o atendimento foi realizado."
         data_tests:
@@ -66,10 +71,11 @@ models:
 
   - name: stg_prontuario
     description: "Camada Silver do prontuario clinico com validacao de CID-10 e consistencia temporal."
-    meta:
-      data_owner: "Diretoria Clinica"
-      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
-      lgpd_classificacao: "Dado Pessoal Sensivel — Saude (Art. 5o, II)"
+    config:
+      meta:
+        data_owner: "Diretoria Clinica"
+        data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+        lgpd_classificacao: "Dado Pessoal Sensivel — Saude (Art. 5o, II)"
     data_tests:
       - dbt_utils.expression_is_true:
           arguments:
@@ -93,9 +99,10 @@ models:
                 severity: warn
       - name: cid_10
         description: "Diagnostico clinico no padrao CID-10 (Dado Pessoal Sensivel — LGPD Art. 5o, II)."
-        meta:
-          lgpd_classificacao: "Dado Pessoal Sensivel (Saude)"
-          base_legal: "Tutela da Saude (Art. 11, II, f)"
+        config:
+          meta:
+            lgpd_classificacao: "Dado Pessoal Sensivel (Saude)"
+            base_legal: "Tutela da Saude (Art. 11, II, f)"
         data_tests:
           - dbt_expectations.expect_column_values_to_match_regex:
               arguments:
@@ -111,9 +118,10 @@ models:
 
   - name: stg_faturamento
     description: "Camada Silver das guias SUS com validacao de valor financeiro e codigo SIGTAP."
-    meta:
-      data_owner: "Gerencia de Faturamento e Auditoria"
-      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+    config:
+      meta:
+        data_owner: "Gerencia de Faturamento e Auditoria"
+        data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
     columns:
       - name: id_guia
         description: "Identificador unico da guia SUS."

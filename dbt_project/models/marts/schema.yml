@@ -6,10 +6,10 @@ models:
     config:
       contract:
         enforced: true
-    meta:
-      data_owner: "Comite de Governanca de Dados"
-      data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
-      lgpd_status: "Minimizado e Mascarado para BI"
+      meta:
+        data_owner: "Comite de Governanca de Dados"
+        data_steward: "Hugo Oliveira (Governanca e Qualidade de Dados)"
+        lgpd_status: "Minimizado e Mascarado para BI"
     data_tests:
       - elementary.schema_changes:
           config:

@@ -1,0 +1,45 @@
+name: CI - Validacao de Pull Request (dbt + DQ)
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-ci:
+    name: Build e Testes de Qualidade em Schema Efemero de PR
+    runs-on: ubuntu-latest
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      DBT_DUCKDB_PATH: ${{ github.workspace }}/data/saude.duckdb
+
+    steps:
+      - name: 1. Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar uv e configurar Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: 3. Instalar dependencias do projeto
+        run: uv sync
+
+      - name: 4. Carregar camada RAW e executar Data Profiling (Etapa 2)
+        run: uv run python sql_qa_e_profiling/run_etapa2.py
+
+      - name: 5. Instalar pacotes dbt (dbt_utils, dbt_expectations, elementary)
+        working-directory: dbt_project
+        run: uv run dbt deps --profiles-dir .
+
+      - name: 6. Validar conexao e configuracao (dbt debug)
+        working-directory: dbt_project
+        run: uv run dbt debug --target pr --profiles-dir .
+
+      - name: 7. Executar dbt build no ambiente isolado de PR (modelos, snapshots, contratos e testes)
+        working-directory: dbt_project
+        run: uv run dbt build --target pr --profiles-dir .
+        # Nota sobre Slim CI (referencia Bruno Souza / dbt Core):
+        # Em warehouses persistentes em nuvem (BigQuery, Snowflake, Databricks),
+        # baixa-se o manifest.json de producao (do GCS/S3 ou Artifact do CD) e roda-se:
+        # uv run dbt build --select state:modified+ --defer --state ./prod_manifest --target pr --profiles-dir .

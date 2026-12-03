@@ -1,0 +1,62 @@
+name: CD e Orquestracao - Pipeline de Producao + Elementary Report
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Orquestracao agendada: segunda a sexta as 09:00 UTC (06:00 BRT)
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  dbt-cd-orquestracao:
+    name: Execucao End-to-End (RAW -> dbt Gold -> Elementary Observability)
+    runs-on: ubuntu-latest
+    env:
+      DBT_DUCKDB_PATH: ${{ github.workspace }}/data/saude.duckdb
+
+    steps:
+      - name: 1. Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar uv e configurar Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: 3. Instalar dependencias do projeto
+        run: uv sync
+
+      - name: 4. Ingestao RAW e Data Profiling (Etapa 2)
+        run: uv run python sql_qa_e_profiling/run_etapa2.py
+
+      - name: 5. Instalar pacotes dbt
+        working-directory: dbt_project
+        run: uv run dbt deps --profiles-dir .
+
+      - name: 6. Executar dbt build em Producao (Medalhao + SCD2 + Contratos + Testes DQ)
+        working-directory: dbt_project
+        run: uv run dbt build --target prod --profiles-dir .
+
+      - name: 7. Gerar documentacao e manifest.json de Producao
+        working-directory: dbt_project
+        run: uv run dbt docs generate --target prod --profiles-dir .
+
+      - name: 8. Gerar relatorio HTML de Observabilidade (Elementary OSS)
+        working-directory: dbt_project
+        run: uv run python -m elementary.cli.cli report --profiles-dir . --profile-target prod
+
+      - name: 9. Publicar manifest.json de Producao como Artifact (gabarito para Slim CI)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-prod-manifest
+          path: dbt_project/target/manifest.json
+          retention-days: 30
+
+      - name: 10. Publicar Elementary Data Report HTML como Artifact auditavel
+        uses: actions/upload-artifact@v4
+        with:
+          name: elementary-observability-report
+          path: dbt_project/edr_target/elementary_report.html
+          retention-days: 30

@@ -3,14 +3,34 @@ observatorio_dq_saude:
   outputs:
     dev:
       type: duckdb
-      path: '../data/saude.duckdb'
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
       schema: main
+      threads: 4
+    pr:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
+      schema: "pr_{{ env_var('PR_NUMBER', 'local') }}"
+      threads: 4
+    prod:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
+      schema: prod
       threads: 4
 
 elementary:
   target: dev
   outputs:
     dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
+      schema: elementary
+      threads: 4
+    pr:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
+      schema: "elementary_pr_{{ env_var('PR_NUMBER', 'local') }}"
+      threads: 4
+    prod:
       type: duckdb
       path: "{{ env_var('DBT_DUCKDB_PATH', '../data/saude.duckdb') }}"
       schema: elementary
