@@ -1,0 +1,35 @@
+﻿id_atendimento;unidade_saude;motivo_quarentena;data_owner_responsavel;valor_em_risco;status_incidente;detectado_em
+ATD-005;Unidade Jaboatão;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;120.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-007;Unidade Olinda;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-008;Unidade Jaboatão;VALIDADE: Codigo CID-10 fora do padrao oficial;Diretoria Clinica;45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-009;Unidade Recife;ACURACIA: Data de nascimento biologicamente implausivel;Coordenacao de Recepcao;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-010;Unidade Olinda;VALIDADE: Valor de faturamento SUS <= 0;Gerencia de Faturamento SUS;-45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-011;Unidade Jaboatão;CONSISTENCIA: data_hora_alta anterior a data_hora_consulta;Diretoria Clinica;85.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-012;Unidade Teste;VALIDADE: Unidade de saude fora do dominio oficial;Coordenacao de Recepcao;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-014;Unidade Jaboatão;TEMPESTIVIDADE: Atraso de ingestao > 24h (fora do SLA);Coordenacao de Recepcao;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-016;Unidade Olinda;COMPLETUDE: Especialidade clinica ausente;Diretoria Clinica;85.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-018;Unidade Recife;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-019;Unidade Olinda;VALIDADE: Codigo SIGTAP invalido (!= 10 digitos);Gerencia de Faturamento SUS;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-022;Unidade Olinda;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-025;Unidade Olinda;VALIDADE: Codigo CID-10 fora do padrao oficial;Diretoria Clinica;120.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-028;Unidade Olinda;ACURACIA: Data de nascimento biologicamente implausivel;Coordenacao de Recepcao;45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-029;Unidade Jaboatão;TEMPESTIVIDADE: Atraso de ingestao > 24h (fora do SLA);Coordenacao de Recepcao;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-031;Unidade Olinda;VALIDADE: Valor de faturamento SUS <= 0;Gerencia de Faturamento SUS;0.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-033;Unidade Recife;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-034;Unidade Olinda;CONSISTENCIA: data_hora_alta anterior a data_hora_consulta;Diretoria Clinica;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-039;Unidade Recife;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-040;Unidade Olinda;COMPLETUDE: Especialidade clinica ausente;Diretoria Clinica;120.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-041;Unidade Jaboatão;TEMPESTIVIDADE: Atraso de ingestao > 24h (fora do SLA);Coordenacao de Recepcao;85.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-042;Unidade Recife;VALIDADE: Codigo SIGTAP invalido (!= 10 digitos);Gerencia de Faturamento SUS;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-044;Unidade Teste;VALIDADE: Unidade de saude fora do dominio oficial;Coordenacao de Recepcao;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-047;Unidade Jaboatão;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-049;Unidade Olinda;VALIDADE: Codigo CID-10 fora do padrao oficial;Diretoria Clinica;95.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-050;Unidade Jaboatão;VALIDADE: Valor de faturamento SUS <= 0;Gerencia de Faturamento SUS;-120.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-051;Unidade Recife;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;85.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-052;Unidade Olinda;CONSISTENCIA: data_hora_alta anterior a data_hora_consulta;Diretoria Clinica;640.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-053;Unidade Jaboatão;ACURACIA: Data de nascimento biologicamente implausivel;Coordenacao de Recepcao;45.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-056;Unidade Jaboatão;COMPLETUDE/VALIDADE: CPF ausente ou invalido;Coordenacao de Recepcao;85.50;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-058;Unidade Olinda;TEMPESTIVIDADE: Atraso de ingestao > 24h (fora do SLA);Coordenacao de Recepcao;0.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-997;NAO_IDENTIFICADA;CONSISTENCIA: Prontuario orfao (sem registro na recepcao);Coordenacao de Recepcao;0.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-998;NAO_IDENTIFICADA;CONSISTENCIA: Prontuario orfao (sem registro na recepcao);Coordenacao de Recepcao;0.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00
+ATD-999;NAO_IDENTIFICADA;CONSISTENCIA: Prontuario orfao (sem registro na recepcao);Coordenacao de Recepcao;0.00;PENDENTE_CORRECAO_ORIGEM;2026-12-03 12:16:45.682662-03:00

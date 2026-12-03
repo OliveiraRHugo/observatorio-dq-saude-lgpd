@@ -1,0 +1,100 @@
+// ============================================================================
+// MEDIDAS DAX — OBSERVATORIO DE QUALIDADE DE DADOS, LGPD E OBSERVABILIDADE
+// Projeto 1: observatorio-dq-saude-lgpd
+// ============================================================================
+
+// --- 1. QUALIDADE DE DADOS & SLA (mart_dq_scorecard) ---
+
+KQI Score Medio (%) =
+AVERAGE(mart_dq_scorecard[kqi_score_pct]) / 100
+
+Meta SLA Qualidade (%) =
+0.95
+
+Qtd Regras Avaliadas =
+COUNTROWS(mart_dq_scorecard)
+
+Qtd Regras Fora do SLA =
+CALCULATE(
+    COUNTROWS(mart_dq_scorecard),
+    mart_dq_scorecard[status_sla] = "FORA_SLA (<95%)"
+)
+
+Taxa Conformidade SLA (%) =
+DIVIDE(
+    [Qtd Regras Avaliadas] - [Qtd Regras Fora do SLA],
+    [Qtd Regras Avaliadas],
+    0
+)
+
+
+// --- 2. QUARENTENA & STEWARDSHIP (qrt_atendimento_quarentena) ---
+
+Qtd Registros em Quarentena =
+COUNTROWS(qrt_atendimento_quarentena)
+
+Valor Financeiro em Risco (R$) =
+SUM(qrt_atendimento_quarentena[valor_em_risco])
+
+Taxa de Quarentena (%) =
+DIVIDE(
+    [Qtd Registros em Quarentena],
+    [Total Atendimentos Ouro] + [Qtd Registros em Quarentena],
+    0
+)
+
+
+// --- 3. OPERACAO ASSISTENCIAL CERTIFICADA GOLD (fct_atendimento_ouro) ---
+
+Total Atendimentos Ouro =
+COUNTROWS(fct_atendimento_ouro)
+
+Tempo Medio Espera (min) =
+AVERAGE(fct_atendimento_ouro[tempo_espera_min])
+
+Tempo Medio Consulta (min) =
+AVERAGE(fct_atendimento_ouro[tempo_consulta_min])
+
+Receita SUS Validada (R$) =
+SUM(fct_atendimento_ouro[valor_procedimento])
+
+Cobertura LGPD CPF Mascarado (%) =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(fct_atendimento_ouro),
+        LEFT(fct_atendimento_ouro[cpf_mascarado], 7) = "***.***"
+    ),
+    [Total Atendimentos Ouro],
+    0
+)
+
+
+// --- 4. OBSERVABILIDADE DE PIPELINE (obs_elementary_test_results) ---
+
+Total Execucoes de Testes =
+COUNTROWS(obs_elementary_test_results)
+
+Testes Aprovados (PASS) =
+CALCULATE(
+    COUNTROWS(obs_elementary_test_results),
+    LOWER(obs_elementary_test_results[status]) = "pass"
+)
+
+Alertas de Qualidade (WARN) =
+CALCULATE(
+    COUNTROWS(obs_elementary_test_results),
+    LOWER(obs_elementary_test_results[status]) = "warn"
+)
+
+Falhas Criticas (ERROR) =
+CALCULATE(
+    COUNTROWS(obs_elementary_test_results),
+    LOWER(obs_elementary_test_results[status]) IN {"fail", "error"}
+)
+
+Taxa de Aprovacao Testes (%) =
+DIVIDE(
+    [Testes Aprovados (PASS)],
+    [Total Execucoes de Testes],
+    0
+)

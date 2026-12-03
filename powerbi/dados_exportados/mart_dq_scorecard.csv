@@ -1,0 +1,10 @@
+﻿sk_regra_dq;dimensao;tabela;regra;registros_avaliados;registros_validos;registros_reprovados;kqi_score_pct;status_sla;atualizado_em
+2e6926bc1a05f4851cb506900f465599;Completude;raw.recepcao;CPF preenchido;64;59;5;92.19;FORA_SLA;2026-12-03 12:16:45.680404-03:00
+39c26ef176368a08adcd52535c7ed155;Completude;raw.prontuario;Especialidade preenchida;63;61;2;96.83;DENTRO_SLA;2026-12-03 12:16:45.680404-03:00
+1a1e8c1bc3a2a3ac6c3e658ce8d79af2;Unicidade;raw.recepcao;id_atendimento unico;64;60;4;93.75;FORA_SLA;2026-12-03 12:16:45.680404-03:00
+3d47fea37247bccaa39952ee837f7d82;Validade;raw.recepcao;CPF e Unidade validos;60;49;11;81.67;FORA_SLA;2026-12-03 12:16:45.680404-03:00
+af93b9cb8734e24f21deb7120c333ea5;Validade;raw.prontuario;CID-10 padrao oficial;63;60;3;95.24;DENTRO_SLA;2026-12-03 12:16:45.680404-03:00
+cf68ce6e4567db8cfd3d0cafdbdf4d04;Validade;raw.faturamento_sus;Valor > 0 e SIGTAP 10 digitos;56;51;5;91.07;FORA_SLA;2026-12-03 12:16:45.680404-03:00
+11126b04efca1a8f73f6765a8cf86e82;Consistencia;raw.prontuario;Alta >= Consulta e sem orfaos;63;57;6;90.48;FORA_SLA;2026-12-03 12:16:45.680404-03:00
+2ef621ae58302b677518c7fccacd442a;Acuracia;raw.recepcao;Data nascimento plausivel;60;57;3;95.0;DENTRO_SLA;2026-12-03 12:16:45.680404-03:00
+982183bd90454402e6859dd81343e075;Tempestividade;raw.recepcao;SLA ingestao <= 24h;60;56;4;93.33;FORA_SLA;2026-12-03 12:16:45.680404-03:00

@@ -1,0 +1,147 @@
+﻿test_name;table_name;column_name;test_type;status;severity;failures;detected_at;test_results_description
+not_null_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+dbt_expectations_expect_column_values_to_match_regex_stg_prontuario_cid_10___A_Z_0_9_2_0_9A_Z_1_2_;stg_prontuario;cid_10;dbt_test;warn;warn;3;2026-12-03 15:16:52;Got 3 results, configured to warn if != 0
+dbt_utils_expression_is_true_stg_prontuario_data_hora_alta_data_hora_consulta;stg_prontuario;;dbt_test;warn;warn;3;2026-12-03 15:16:52;Got 3 results, configured to warn if != 0
+not_null_stg_prontuario_especialidade;stg_prontuario;especialidade;dbt_test;warn;warn;2;2026-12-03 15:16:52;Got 2 results, configured to warn if != 0
+not_null_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+accepted_values_stg_recepcao_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;stg_recepcao;unidade_saude;dbt_test;warn;warn;1;2026-12-03 15:16:52;Got 1 result, configured to warn if != 0
+dbt_expectations_expect_table_row_count_to_be_between_stg_recepcao_1;stg_recepcao;;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+dbt_expectations_expect_column_value_lengths_to_equal_stg_recepcao_cpf_limpo__cpf_limpo_is_not_null__11;stg_recepcao;cpf_limpo;dbt_test;warn;warn;1;2026-12-03 15:16:52;Got 1 result, configured to warn if != 0
+not_null_stg_recepcao_cpf_limpo;stg_recepcao;cpf_limpo;dbt_test;warn;warn;5;2026-12-03 15:16:52;Got 5 results, configured to warn if != 0
+not_null_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_stg_recepcao_id_paciente;stg_recepcao;id_paciente;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+relationships_stg_faturamento_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_faturamento;id_atendimento;dbt_test;pass;warn;0;2026-12-03 15:16:52;
+elementary_schema_changes_stg_recepcao_;stg_recepcao;;schema_change;pass;warn;0;2026-12-03 15:16:52;
+unique_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+relationships_stg_prontuario_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_prontuario;id_atendimento;dbt_test;warn;warn;3;2026-12-03 15:16:52;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_values_to_be_between_mart_dq_scorecard_kqi_score_pct__100__0;mart_dq_scorecard;kqi_score_pct;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_mart_dq_scorecard_dimensao;mart_dq_scorecard;dimensao;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_qrt_atendimento_quarentena_data_owner_responsavel;qrt_atendimento_quarentena;data_owner_responsavel;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+not_null_qrt_atendimento_quarentena_motivo_quarentena;qrt_atendimento_quarentena;motivo_quarentena;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+accepted_values_fct_atendimento_ouro_faixa_etaria__0_17__18_39__40_59__60_;fct_atendimento_ouro;faixa_etaria;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+accepted_values_fct_atendimento_ouro_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;fct_atendimento_ouro;unidade_saude;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+assert_reconciliacao_origem_destino;;;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+dbt_expectations_expect_column_values_to_be_between_fct_atendimento_ouro_valor_procedimento__0_01__valor_procedimento_is_not_null;fct_atendimento_ouro;valor_procedimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+dbt_utils_expression_is_true_fct_atendimento_ouro_tempo_consulta_min_0;fct_atendimento_ouro;;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+dbt_expectations_expect_column_values_to_match_regex_fct_atendimento_ouro_cpf_mascarado___0_9_3_0_9_2_;fct_atendimento_ouro;cpf_mascarado;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_fct_atendimento_ouro_id_atendimento;fct_atendimento_ouro;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+unique_fct_atendimento_ouro_sk_atendimento;fct_atendimento_ouro;sk_atendimento;dbt_test;pass;ERROR;0;2026-12-03 15:16:52;
+elementary_schema_changes_fct_atendimento_ouro_;fct_atendimento_ouro;;schema_change;pass;warn;0;2026-12-03 15:16:52;
+dbt_expectations_expect_column_value_lengths_to_equal_stg_faturamento_codigo_sigtap__10;stg_faturamento;codigo_sigtap;dbt_test;warn;warn;2;2026-12-03 15:16:51;Got 2 results, configured to warn if != 0
+dbt_expectations_expect_column_values_to_be_between_stg_faturamento_valor_procedimento__0_01;stg_faturamento;valor_procedimento;dbt_test;warn;warn;3;2026-12-03 15:16:51;Got 3 results, configured to warn if != 0
+not_null_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_values_to_be_between_stg_faturamento_valor_procedimento__0_01;stg_faturamento;valor_procedimento;dbt_test;warn;warn;3;2026-12-03 14:53:28;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_value_lengths_to_equal_stg_faturamento_codigo_sigtap__10;stg_faturamento;codigo_sigtap;dbt_test;warn;warn;2;2026-12-03 14:53:28;Got 2 results, configured to warn if != 0
+unique_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_values_to_match_regex_stg_prontuario_cid_10___A_Z_0_9_2_0_9A_Z_1_2_;stg_prontuario;cid_10;dbt_test;warn;warn;3;2026-12-03 14:53:28;Got 3 results, configured to warn if != 0
+dbt_utils_expression_is_true_stg_prontuario_data_hora_alta_data_hora_consulta;stg_prontuario;;dbt_test;warn;warn;3;2026-12-03 14:53:28;Got 3 results, configured to warn if != 0
+not_null_stg_prontuario_especialidade;stg_prontuario;especialidade;dbt_test;warn;warn;2;2026-12-03 14:53:28;Got 2 results, configured to warn if != 0
+not_null_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+unique_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_table_row_count_to_be_between_stg_recepcao_1;stg_recepcao;;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_value_lengths_to_equal_stg_recepcao_cpf_limpo__cpf_limpo_is_not_null__11;stg_recepcao;cpf_limpo;dbt_test;warn;warn;1;2026-12-03 14:53:28;Got 1 result, configured to warn if != 0
+accepted_values_stg_recepcao_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;stg_recepcao;unidade_saude;dbt_test;warn;warn;1;2026-12-03 14:53:28;Got 1 result, configured to warn if != 0
+not_null_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+not_null_stg_recepcao_cpf_limpo;stg_recepcao;cpf_limpo;dbt_test;warn;warn;5;2026-12-03 14:53:28;Got 5 results, configured to warn if != 0
+not_null_stg_recepcao_id_paciente;stg_recepcao;id_paciente;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+relationships_stg_faturamento_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_faturamento;id_atendimento;dbt_test;pass;warn;0;2026-12-03 14:53:28;
+unique_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+relationships_stg_prontuario_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_prontuario;id_atendimento;dbt_test;warn;warn;3;2026-12-03 14:53:28;Got 3 results, configured to warn if != 0
+elementary_schema_changes_stg_recepcao_;stg_recepcao;;schema_change;pass;warn;0;2026-12-03 14:53:28;
+not_null_mart_dq_scorecard_dimensao;mart_dq_scorecard;dimensao;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_values_to_be_between_mart_dq_scorecard_kqi_score_pct__100__0;mart_dq_scorecard;kqi_score_pct;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+not_null_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+unique_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+not_null_qrt_atendimento_quarentena_data_owner_responsavel;qrt_atendimento_quarentena;data_owner_responsavel;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+not_null_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+not_null_qrt_atendimento_quarentena_motivo_quarentena;qrt_atendimento_quarentena;motivo_quarentena;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+unique_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+accepted_values_fct_atendimento_ouro_faixa_etaria__0_17__18_39__40_59__60_;fct_atendimento_ouro;faixa_etaria;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+accepted_values_fct_atendimento_ouro_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;fct_atendimento_ouro;unidade_saude;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+assert_reconciliacao_origem_destino;;;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_values_to_be_between_fct_atendimento_ouro_valor_procedimento__0_01__valor_procedimento_is_not_null;fct_atendimento_ouro;valor_procedimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_expectations_expect_column_values_to_match_regex_fct_atendimento_ouro_cpf_mascarado___0_9_3_0_9_2_;fct_atendimento_ouro;cpf_mascarado;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+dbt_utils_expression_is_true_fct_atendimento_ouro_tempo_consulta_min_0;fct_atendimento_ouro;;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+unique_fct_atendimento_ouro_id_atendimento;fct_atendimento_ouro;id_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+unique_fct_atendimento_ouro_sk_atendimento;fct_atendimento_ouro;sk_atendimento;dbt_test;pass;ERROR;0;2026-12-03 14:53:28;
+elementary_schema_changes_fct_atendimento_ouro_;fct_atendimento_ouro;;schema_change;pass;warn;0;2026-12-03 14:53:28;
+not_null_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_stg_recepcao_id_paciente;stg_recepcao;id_paciente;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+relationships_stg_faturamento_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_faturamento;id_atendimento;dbt_test;pass;warn;0;2026-12-02 11:55:19;
+unique_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+relationships_stg_prontuario_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_prontuario;id_atendimento;dbt_test;warn;warn;3;2026-12-02 11:55:19;Got 3 results, configured to warn if != 0
+elementary_schema_changes_stg_recepcao_;stg_recepcao;;schema_change;pass;warn;0;2026-12-02 11:55:19;
+accepted_values_fct_atendimento_ouro_faixa_etaria__0_17__18_39__40_59__60_;fct_atendimento_ouro;faixa_etaria;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+accepted_values_fct_atendimento_ouro_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;fct_atendimento_ouro;unidade_saude;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+dbt_expectations_expect_column_values_to_be_between_fct_atendimento_ouro_valor_procedimento__0_01__valor_procedimento_is_not_null;fct_atendimento_ouro;valor_procedimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+assert_reconciliacao_origem_destino;;;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+dbt_utils_expression_is_true_fct_atendimento_ouro_tempo_consulta_min_0;fct_atendimento_ouro;;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+dbt_expectations_expect_column_values_to_match_regex_fct_atendimento_ouro_cpf_mascarado___0_9_3_0_9_2_;fct_atendimento_ouro;cpf_mascarado;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_qrt_atendimento_quarentena_data_owner_responsavel;qrt_atendimento_quarentena;data_owner_responsavel;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_qrt_atendimento_quarentena_motivo_quarentena;qrt_atendimento_quarentena;motivo_quarentena;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+unique_fct_atendimento_ouro_id_atendimento;fct_atendimento_ouro;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+unique_fct_atendimento_ouro_sk_atendimento;fct_atendimento_ouro;sk_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+dbt_expectations_expect_column_values_to_be_between_mart_dq_scorecard_kqi_score_pct__100__0;mart_dq_scorecard;kqi_score_pct;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+unique_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_mart_dq_scorecard_dimensao;mart_dq_scorecard;dimensao;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+unique_mart_dq_scorecard_sk_regra_dq;mart_dq_scorecard;sk_regra_dq;dbt_test;pass;ERROR;0;2026-12-02 11:55:19;
+not_null_stg_recepcao_cpf_limpo;stg_recepcao;cpf_limpo;dbt_test;warn;warn;5;2026-12-02 11:55:18;Got 5 results, configured to warn if != 0
+dbt_expectations_expect_column_value_lengths_to_equal_stg_recepcao_cpf_limpo__cpf_limpo_is_not_null__11;stg_recepcao;cpf_limpo;dbt_test;warn;warn;1;2026-12-02 11:55:18;Got 1 result, configured to warn if != 0
+dbt_expectations_expect_table_row_count_to_be_between_stg_recepcao_1;stg_recepcao;;dbt_test;pass;ERROR;0;2026-12-02 11:55:18;
+accepted_values_stg_recepcao_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;stg_recepcao;unidade_saude;dbt_test;warn;warn;1;2026-12-02 11:55:18;Got 1 result, configured to warn if != 0
+unique_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-02 11:55:18;
+not_null_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-02 11:55:18;
+dbt_utils_expression_is_true_stg_prontuario_data_hora_alta_data_hora_consulta;stg_prontuario;;dbt_test;warn;warn;3;2026-12-02 11:55:18;Got 3 results, configured to warn if != 0
+not_null_stg_prontuario_especialidade;stg_prontuario;especialidade;dbt_test;warn;warn;2;2026-12-02 11:55:18;Got 2 results, configured to warn if != 0
+dbt_expectations_expect_column_values_to_match_regex_stg_prontuario_cid_10___A_Z_0_9_2_0_9A_Z_1_2_;stg_prontuario;cid_10;dbt_test;warn;warn;3;2026-12-02 11:55:18;Got 3 results, configured to warn if != 0
+unique_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-02 11:55:18;
+not_null_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-02 11:55:18;
+dbt_expectations_expect_column_values_to_be_between_stg_faturamento_valor_procedimento__0_01;stg_faturamento;valor_procedimento;dbt_test;warn;warn;3;2026-12-02 11:55:18;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_value_lengths_to_equal_stg_faturamento_codigo_sigtap__10;stg_faturamento;codigo_sigtap;dbt_test;warn;warn;2;2026-12-02 11:55:18;Got 2 results, configured to warn if != 0
+elementary_schema_changes_fct_atendimento_ouro_;FCT_ATENDIMENTO_OURO;sk_atendimento;schema_change;warn;warn;2;2026-12-02 11:55:13;"The column ""sk_atendimento"" was added"
+elementary_schema_changes_fct_atendimento_ouro_;FCT_ATENDIMENTO_OURO;processado_em;schema_change;warn;warn;2;2026-12-02 11:55:13;"The type of ""processado_em"" was changed from TIMESTAMP WITH TIME ZONE to TIMESTAMP"
+accepted_values_fct_atendimento_ouro_faixa_etaria__0_17__18_39__40_59__60_;fct_atendimento_ouro;faixa_etaria;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_fct_atendimento_ouro_cns_hash;fct_atendimento_ouro;cns_hash;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+elementary_schema_changes_fct_atendimento_ouro_;fct_atendimento_ouro;;schema_change;pass;warn;0;2026-12-02 11:29:42;
+unique_fct_atendimento_ouro_id_atendimento;fct_atendimento_ouro;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_fct_atendimento_ouro_id_atendimento;fct_atendimento_ouro;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+elementary_schema_changes_stg_recepcao_;stg_recepcao;;schema_change;pass;warn;0;2026-12-02 11:29:42;
+not_null_qrt_atendimento_quarentena_data_owner_responsavel;qrt_atendimento_quarentena;data_owner_responsavel;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_qrt_atendimento_quarentena_motivo_quarentena;qrt_atendimento_quarentena;motivo_quarentena;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+unique_qrt_atendimento_quarentena_id_atendimento;qrt_atendimento_quarentena;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_mart_dq_scorecard_dimensao;mart_dq_scorecard;dimensao;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+dbt_expectations_expect_column_values_to_be_between_mart_dq_scorecard_kqi_score_pct__100__0;mart_dq_scorecard;kqi_score_pct;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_fct_atendimento_ouro_cpf_mascarado;fct_atendimento_ouro;cpf_mascarado;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+accepted_values_fct_atendimento_ouro_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;fct_atendimento_ouro;unidade_saude;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+dbt_expectations_expect_column_values_to_be_between_fct_atendimento_ouro_valor_procedimento__0_01__valor_procedimento_is_not_null;fct_atendimento_ouro;valor_procedimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+dbt_utils_expression_is_true_fct_atendimento_ouro_tempo_consulta_min_0;fct_atendimento_ouro;;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+dbt_expectations_expect_column_values_to_match_regex_fct_atendimento_ouro_cpf_mascarado___0_9_3_0_9_2_;fct_atendimento_ouro;cpf_mascarado;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+assert_reconciliacao_origem_destino;;;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_fct_atendimento_ouro_cid_10_grupo;fct_atendimento_ouro;cid_10_grupo;dbt_test;pass;ERROR;0;2026-12-02 11:29:42;
+not_null_stg_recepcao_id_paciente;stg_recepcao;id_paciente;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+relationships_stg_prontuario_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_prontuario;id_atendimento;dbt_test;warn;warn;3;2026-12-02 11:29:41;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_values_to_be_between_stg_faturamento_valor_procedimento__0_01;stg_faturamento;valor_procedimento;dbt_test;warn;warn;3;2026-12-02 11:29:41;Got 3 results, configured to warn if != 0
+unique_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+relationships_stg_faturamento_id_atendimento__id_atendimento__ref_stg_recepcao_;stg_faturamento;id_atendimento;dbt_test;pass;warn;0;2026-12-02 11:29:41;
+not_null_stg_recepcao_id_atendimento;stg_recepcao;id_atendimento;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+not_null_stg_recepcao_cpf_limpo;stg_recepcao;cpf_limpo;dbt_test;warn;warn;5;2026-12-02 11:29:41;Got 5 results, configured to warn if != 0
+dbt_expectations_expect_table_row_count_to_be_between_stg_recepcao_1;stg_recepcao;;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+dbt_expectations_expect_column_value_lengths_to_equal_stg_recepcao_cpf_limpo__cpf_limpo_is_not_null__11;stg_recepcao;cpf_limpo;dbt_test;warn;warn;1;2026-12-02 11:29:41;Got 1 result, configured to warn if != 0
+accepted_values_stg_recepcao_unidade_saude__Unidade_Recife__Unidade_Olinda__Unidade_Jaboat_o;stg_recepcao;unidade_saude;dbt_test;warn;warn;1;2026-12-02 11:29:41;Got 1 result, configured to warn if != 0
+unique_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+not_null_stg_prontuario_especialidade;stg_prontuario;especialidade;dbt_test;warn;warn;2;2026-12-02 11:29:41;Got 2 results, configured to warn if != 0
+not_null_stg_prontuario_id_prontuario;stg_prontuario;id_prontuario;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+dbt_utils_expression_is_true_stg_prontuario_data_hora_alta_data_hora_consulta;stg_prontuario;;dbt_test;warn;warn;3;2026-12-02 11:29:41;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_values_to_match_regex_stg_prontuario_cid_10___A_Z_0_9_2_0_9A_Z_1_2_;stg_prontuario;cid_10;dbt_test;warn;warn;3;2026-12-02 11:29:41;Got 3 results, configured to warn if != 0
+dbt_expectations_expect_column_value_lengths_to_equal_stg_faturamento_codigo_sigtap__10;stg_faturamento;codigo_sigtap;dbt_test;warn;warn;2;2026-12-02 11:29:41;Got 2 results, configured to warn if != 0
+unique_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
+not_null_stg_faturamento_id_guia;stg_faturamento;id_guia;dbt_test;pass;ERROR;0;2026-12-02 11:29:41;
