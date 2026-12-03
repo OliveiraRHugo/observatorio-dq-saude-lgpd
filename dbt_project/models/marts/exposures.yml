@@ -1,0 +1,20 @@
+version: 2
+
+exposures:
+  - name: observatorio_dq_saude_powerbi
+    label: "Observatorio de Qualidade de Dados, Quarentena e LGPD (Power BI)"
+    type: dashboard
+    maturity: high
+    description: >
+      Painel executivo no Power BI que monitora as 6 dimensoes de Data Quality (DAMA-DMBOK),
+      os registros isolados na quarentena com impacto financeiro por Data Owner, os KPIs
+      assistenciais certificados da camada Ouro (em conformidade LGPD) e a saude operacional
+      dos testes do dbt/Elementary.
+    depends_on:
+      - ref('fct_atendimento_ouro')
+      - ref('qrt_atendimento_quarentena')
+      - ref('mart_dq_scorecard')
+      - ref('snp_recepcao')
+    owner:
+      name: "Hugo Roberto de Oliveira"
+      email: "oliveira.r.hugo@outlook.com"
